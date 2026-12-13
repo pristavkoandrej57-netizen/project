@@ -132,7 +132,7 @@ LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'restaurants:home'
 LOGOUT_REDIRECT_URL = 'restaurants:home'
 
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+#EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 DEFAULT_FROM_EMAIL = 'FORKLY <noreply@forkly.local>'
 
 
