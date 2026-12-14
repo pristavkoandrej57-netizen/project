@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Удаление отзыва — FORKLY{% endblock %}
+{% block content %}
+<div class="form-card text-center">
+    <h1 class="h4">Удалить ваш отзыв о «{{ restaurant.name }}»?</h1>
+    <form method="post" class="mt-3">
+        {% csrf_token %}
+        <button class="btn btn-danger">Да, удалить</button>
+        <a href="{{ restaurant.get_absolute_url }}" class="btn btn-outline-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}
