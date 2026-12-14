@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="hero mb-4">
+    <span class="badge-tag">Честные отзывы гостей</span>
+    <h1 class="mt-3">FORK<span>LY</span> —<br>найди, где вкусно</h1>
+    <p class="muted col-md-6 mt-3">
+        Читайте отзывы, ставьте оценки от 1 до 5 звёзд и делитесь любимыми местами.
+    </p>
+    <a href="{% url 'restaurants:list' %}" class="btn btn-accent btn-lg mt-2">СМОТРЕТЬ РЕСТОРАНЫ</a>
+</section>
+
+<div class="row g-3 mb-5">
+    <div class="col-md-4"><div class="stat-box"><b>{{ restaurants_total }}</b><span class="muted">ресторанов</span></div></div>
+    <div class="col-md-4"><div class="stat-box"><b>{{ reviews_total }}</b><span class="muted">отзывов</span></div></div>
+    <div class="col-md-4"><div class="stat-box"><b>{{ cuisines_total }}</b><span class="muted">видов кухни</span></div></div>
+</div>
+
+<h2 class="section-title h4 mb-3">Топ по оценкам</h2>
+<div class="row g-3 mb-5">
+    {% for r in top %}
+        <div class="col-md-4">{% include 'includes/restaurant_card.html' %}</div>
+    {% empty %}
+        <p class="muted">Пока нет оценённых ресторанов. Станьте первым, кто оставит отзыв!</p>
+    {% endfor %}
+</div>
+
+<h2 class="section-title h4 mb-3">Последние отзывы</h2>
+<div class="row g-3">
+    {% for review in latest_reviews %}
+        <div class="col-md-6">
+            <a href="{{ review.restaurant.get_absolute_url }}" class="news-card">
+                <div class="d-flex justify-content-between">
+                    <span class="date">{{ review.created_at|date:"d.m.Y" }}</span>
+                    <span class="stars">{{ review.stars }}</span>
+                </div>
+                <h5 class="mt-2">{{ review.restaurant.name }}</h5>
+                <p class="muted mb-1">{{ review.text|truncatechars:110 }}</p>
+                <small class="muted">— {{ review.author.username }}</small>
+            </a>
+        </div>
+    {% empty %}
+        <p class="muted">Отзывов пока нет.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
